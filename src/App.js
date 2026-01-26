@@ -22,7 +22,6 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Navbar currentUser={currentUser} />
 
       <Routes>
         <Route path="/" element={<Home data={data} currentUser={currentUser} />} />
