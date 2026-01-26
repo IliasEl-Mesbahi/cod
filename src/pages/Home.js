@@ -5,8 +5,7 @@ import "../assets/css/style.css";
 const PER_PAGE = 20;
 
 const Home = ({ data, currentUser }) => {
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(1); // search removed
   const navigate = useNavigate();
 
   // unique phones
@@ -14,14 +13,8 @@ const Home = ({ data, currentUser }) => {
     ...new Map(data.map((item) => [item.phone, item])).values(),
   ];
 
-  // search filter
-  const filtered = uniquePhones.filter(
-    (u) =>
-      u.phone.includes(search) ||
-      data
-        .filter((d) => d.phone === u.phone)
-        .some((d) => d.description.includes(search))
-  );
+  // no search filter
+  const filtered = uniquePhones;
 
   const start = (page - 1) * PER_PAGE;
   const current = filtered.slice(start, start + PER_PAGE);
@@ -29,8 +22,6 @@ const Home = ({ data, currentUser }) => {
 
   return (
     <>
-      {/* NAVBAR ديناميكي */}
-
       {/* محتوى الصفحة */}
       <div className="content">
         <div className="problems-grid">
