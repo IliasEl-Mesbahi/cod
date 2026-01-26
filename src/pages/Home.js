@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
 import "../assets/css/style.css";
 
 const PER_PAGE = 20;
 
-const Home = ({ data, currentUser }) => {
+const Home = ({ data, currentUser, setCurrentUser }) => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ const Home = ({ data, currentUser }) => {
     ...new Map(data.map((item) => [item.phone, item])).values(),
   ];
 
-  // search filter
+  // filter by search
   const filtered = uniquePhones.filter(
     (u) =>
       u.phone.includes(search) ||
@@ -29,14 +30,20 @@ const Home = ({ data, currentUser }) => {
 
   return (
     <>
-      {/* NAVBAR ديناميكي */}
+      <Navbar
+        currentUser={currentUser}
+        setCurrentUser={setCurrentUser}
+        search={search}
+        setSearch={(value) => {
+          setSearch(value);
+          setPage(1);
+        }}
+      />
 
-      {/* محتوى الصفحة */}
       <div className="content">
         <div className="problems-grid">
           {current.map((item, i) => {
             const count = data.filter((d) => d.phone === item.phone).length;
-
             return (
               <div
                 key={i}
@@ -44,18 +51,15 @@ const Home = ({ data, currentUser }) => {
                 onClick={() => navigate(`/comments/${item.phone}`)}
               >
                 <div className="status-badge status-open">Open</div>
-
                 <div className="card-header">
                   <div>
                     <div className="card-title">{item.phone}</div>
                     <div className="card-category">مشاكل COD</div>
                   </div>
                 </div>
-
                 <div className="card-description">
                   هاد الرقم عندو {count} مشاكل مسجلة من طرف المستخدمين.
                 </div>
-
                 <div className="card-footer">
                   <div className="card-date">آخر تحديث: اليوم</div>
                   <div className="card-stats">

@@ -5,7 +5,7 @@ import CommentsPage from "./pages/CommentsPage";
 import AddProblem from "./pages/AddProblem";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
-import Navbar from "./components/Navbar";
+
 
 function App() {
   const [data, setData] = useState([
@@ -22,7 +22,6 @@ function App() {
 
   return (
     <BrowserRouter>
-      <Navbar currentUser={currentUser} />
 
       <Routes>
         <Route path="/" element={<Home data={data} currentUser={currentUser} />} />

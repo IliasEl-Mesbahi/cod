@@ -1,12 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../assets/css/style.css";
 
-const Navbar = ({ currentUser }) => {
+const Navbar = ({ currentUser, setCurrentUser, showSearch = true, search, setSearch }) => {
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
 
-  const getInitial = (name) => {
-    return name ? name.charAt(0).toUpperCase() : "";
+  const getInitial = (name) => (name ? name.charAt(0).toUpperCase() : "");
+
+  const handleLogout = () => {
+    if (setCurrentUser) setCurrentUser(null); // خروج
+    setOpen(false);
+    navigate("/"); // رجوع للـ Home
   };
 
   return (
@@ -17,24 +22,35 @@ const Navbar = ({ currentUser }) => {
       </div>
 
       {/* Search */}
-      <input
-        className="search-input"
-        placeholder="قلب بالنمرة أو بالمشكل..."
-      />
+      {showSearch && setSearch && (
+        <input
+          className="search-input"
+          placeholder="قلب بالنمرة أو بالمشكل..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      )}
 
-      {/* Auth / Avatar */}
-      {!currentUser ? (
-        <div className="auth-buttons">
-          <button className="btn-outline" onClick={() => navigate("/login")}>
-            Login
-          </button>
-          <button className="btn-primary" onClick={() => navigate("/register")}>
-            Register
-          </button>
-        </div>
-      ) : (
-        <div className="user-avatar" title={currentUser.name}>
-          {getInitial(currentUser.name)}
+      {/* Avatar */}
+      {currentUser && (
+        <div className="avatar-wrapper">
+          <div
+            className="user-avatar"
+            title={currentUser.name}
+            onClick={() => setOpen(!open)}
+          >
+            {getInitial(currentUser.name)}
+          </div>
+
+          {/* Dropdown */}
+          {open && (
+            <div className="avatar-dropdown">
+              <div className="dropdown-name">{currentUser.name}</div>
+              <button className="logout-btn" onClick={handleLogout}>
+                Logout
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>
