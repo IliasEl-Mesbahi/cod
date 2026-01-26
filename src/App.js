@@ -5,7 +5,7 @@ import CommentsPage from "./pages/CommentsPage";
 import AddProblem from "./pages/AddProblem";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
-import Navbar from "./components/Navbar";
+
 
 function App() {
   const [data, setData] = useState([
