@@ -31,9 +31,6 @@ const Home = ({ data, currentUser }) => {
     <>
       {/* NAVBAR ديناميكي */}
 
-      {/* Search Input */}
-      
-
       {/* محتوى الصفحة */}
       <div className="content">
         <div className="problems-grid">
