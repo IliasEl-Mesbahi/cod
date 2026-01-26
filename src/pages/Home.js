@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
 import "../assets/css/style.css";
 
 const PER_PAGE = 20;
 
 const Home = ({ data, currentUser }) => {
-  const [page, setPage] = useState(1); // search removed
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
   const navigate = useNavigate();
 
   // unique phones
@@ -13,8 +15,14 @@ const Home = ({ data, currentUser }) => {
     ...new Map(data.map((item) => [item.phone, item])).values(),
   ];
 
-  // no search filter
-  const filtered = uniquePhones;
+  // filter by search
+  const filtered = uniquePhones.filter(
+    (u) =>
+      u.phone.includes(search) ||
+      data
+        .filter((d) => d.phone === u.phone)
+        .some((d) => d.description.includes(search))
+  );
 
   const start = (page - 1) * PER_PAGE;
   const current = filtered.slice(start, start + PER_PAGE);
@@ -22,6 +30,16 @@ const Home = ({ data, currentUser }) => {
 
   return (
     <>
+      {/* Navbar w passing search state */}
+      <Navbar
+        currentUser={currentUser}
+        search={search}
+        setSearch={(value) => {
+          setSearch(value);
+          setPage(1); // reset page when search changes
+        }}
+      />
+
       {/* محتوى الصفحة */}
       <div className="content">
         <div className="problems-grid">
