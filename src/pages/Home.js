@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
+<<<<<<< HEAD
 import Rating from "../components/Rating";
+=======
+>>>>>>> 4b1cec62ddb9590bf8980a0cdfada7ec92448a20
 import "../assets/css/style.css";
 
 const PER_PAGE = 20;
@@ -29,9 +32,13 @@ const Home = ({ data, currentUser, setCurrentUser, updateRating }) => {
     phoneGroups[item.phone].lastDate = item.date || "";
   });
 
+<<<<<<< HEAD
   const uniquePhones = Object.values(phoneGroups);
 
   // البحث
+=======
+  // filter by search
+>>>>>>> 4b1cec62ddb9590bf8980a0cdfada7ec92448a20
   const filtered = uniquePhones.filter(
     (u) =>
       u.phone.includes(search) ||
@@ -57,6 +64,7 @@ const Home = ({ data, currentUser, setCurrentUser, updateRating }) => {
 
   return (
     <>
+<<<<<<< HEAD
       <Navbar
         currentUser={currentUser}
         setCurrentUser={setCurrentUser}
@@ -64,6 +72,15 @@ const Home = ({ data, currentUser, setCurrentUser, updateRating }) => {
         setSearch={(value) => {
           setSearch(value);
           setPage(1);
+=======
+      {/* Navbar w passing search state */}
+      <Navbar
+        currentUser={currentUser}
+        search={search}
+        setSearch={(value) => {
+          setSearch(value);
+          setPage(1); // reset page when search changes
+>>>>>>> 4b1cec62ddb9590bf8980a0cdfada7ec92448a20
         }}
       />
 
