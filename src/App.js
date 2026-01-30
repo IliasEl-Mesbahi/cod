@@ -5,12 +5,8 @@ import CommentsPage from "./pages/CommentsPage";
 import AddProblem from "./pages/AddProblem";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
-<<<<<<< HEAD
 import MapView from "./components/MapView"; // 🗺️ استيراد الخريطة
 import "./App.css";
-=======
-
->>>>>>> 4b1cec62ddb9590bf8980a0cdfada7ec92448a20
 
 function App() {
   // تحميل البيانات من localStorage
@@ -111,10 +107,6 @@ function App() {
 
   return (
     <BrowserRouter>
-<<<<<<< HEAD
-=======
-
->>>>>>> 4b1cec62ddb9590bf8980a0cdfada7ec92448a20
       <Routes>
         <Route
           path="/"
